@@ -64,7 +64,7 @@ Examples:
 
 ## Safe Size
 
-dazzle works out the worst case from the QR code standard, for every version and level, with 2 codewords per block left over for print defects and blur. It holds for any payload and is [checked with real decoders](https://github.com/munr0/dazzle/tree/master/tools).
+dazzle works out the worst case from the QR code standard, for every version and level, with 2 codewords per block left over for print defects and blur. It holds for any payload and is [checked with real decoders](https://github.com/munr0/dazzle/tree/v0.1.0/tools).
 
 Very long data, from around 700 bytes at level H, can fail with "loop seems to be infinite": zebra runs into Typst's loop limit while drawing codes that large.
 

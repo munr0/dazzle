@@ -1,4 +1,4 @@
-#import "@local/zebra:0.2.0" as zebra
+#import "@preview/zebra:0.2.0" as zebra
 
 #set page(width: auto, height: auto, margin: 2pt)
 

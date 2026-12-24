@@ -1,6 +1,6 @@
 #import "/src/lib.typ" as dazzle: qrcode
 #import "/src/qrcode.typ": _sizes
-#import "@local/zebra:0.2.0" as zebra
+#import "@preview/zebra:0.2.0" as zebra
 
 #assert.eq(dictionary(dazzle).keys().sorted(), ("datamatrix", "qrcode"))
 #assert.eq(dazzle.datamatrix, zebra.datamatrix)
