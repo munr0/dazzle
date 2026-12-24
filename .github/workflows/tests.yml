@@ -60,31 +60,9 @@ jobs:
         with:
           tool: just
 
-      # Until zebra releases a version with `clear`, build it from the fork as @local/zebra:0.2.0.
-      # Once src/lib.typ imports zebra from @preview, remove the two zebra steps and the wasm target;
-      # keep Rust for the decode checks.
-      - name: Checkout zebra with clear
-        uses: actions/checkout@v6
-        with:
-          repository: munr0/typst-zebra
-          ref: clear
-          path: zebra
-
       - name: Setup Rust
+        if: ${{ matrix.typst-version.latest }}
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Install zebra with clear
-        run: |
-          cargo build --locked --release --target wasm32-unknown-unknown --manifest-path zebra/plugin/Cargo.toml
-          dest="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/zebra/0.2.0"
-          mkdir -p "$dest/src"
-          cp zebra/src/*.typ "$dest/src/"
-          cp zebra/plugin/target/wasm32-unknown-unknown/release/typst_zebra.wasm "$dest/src/zebra.wasm"
-          cp zebra/LICENSE zebra/README.md "$dest/"
-          sed 's/^version = .*/version = "0.2.0"/' zebra/typst.toml > "$dest/typst.toml"
-          rm -rf zebra
 
       - name: Setup typst
         id: setup-typst

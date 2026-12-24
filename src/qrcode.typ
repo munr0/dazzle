@@ -1,4 +1,4 @@
-#import "@local/zebra:0.2.0" as zebra // TODO: switch to @preview before release
+#import "@preview/zebra:0.2.0" as zebra
 
 // Largest safe graphic per error correction level and version, from tools/safe-sizes.py
 #let _sizes = toml("safe-sizes.toml")
