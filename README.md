@@ -13,7 +13,7 @@ Built on [zebra](https://typst.app/universe/package/zebra), which does the encod
 ```typ
 #import "@preview/dazzle:0.1.0": qrcode
 
-#qrcode("https://typst.app", graphic: text(36pt, sym.Omega))
+#qrcode("https://typst.app", graphic: text(30pt, sym.Omega))
 ```
 
 ## Arguments
@@ -46,21 +46,27 @@ Built on [zebra](https://typst.app/universe/package/zebra), which does the encod
 
 Examples:
 ```typ
+#import "@preview/dazzle:0.1.0": qrcode
+
 #let url = "https://typst.app"
 
 // Smaller than the maximum
-#qrcode(url, graphic: *sym.Omega*, graphic-size: 25%)
-
-// A margin between the logo and the modules
-#qrcode(url, graphic: pad(15%, image("logo.svg")))
+#qrcode(url, graphic: [*#sym.Omega*], graphic-size: 25%)
 
 // Any Typst fill, flowing round the gap
 #qrcode(url, graphic: [], fill: gradient.conic(..color.map.rainbow))
 ```
 
+```typ no-run
+// A margin between the logo and the modules
+#qrcode(url, graphic: pad(15%, image("logo.svg")))
+```
+
 ## Safe Size
 
 dazzle works out the worst case from the QR code standard, for every version and level, with 2 codewords per block left over for print defects and blur. It holds for any payload and is [checked with real decoders](https://github.com/munr0/dazzle/tree/master/tools).
+
+Very long data, from around 700 bytes at level H, can fail with "loop seems to be infinite": zebra runs into Typst's loop limit while drawing codes that large.
 
 ## Fills
 

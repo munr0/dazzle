@@ -2,3 +2,6 @@ __pycache__/
 /.ruff_cache/
 
 /tools/decode-check/target/
+
+# rendered from ref.typ on every test run
+/tests/placement/ref/
